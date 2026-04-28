@@ -507,3 +507,19 @@ document.getElementById("headerDate").textContent =
     renderTasks();
     logActivity("Dashboard initialized with demo tasks.", "info");
 })();
+
+const express = require('express');
+const app = express();
+
+// Environment variable with fallback
+const greeting = process.env.GREETING || 'Hello from your deployed app!';
+
+app.get('/api/message', (req, res) => {
+  res.json({ message: greeting });
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
